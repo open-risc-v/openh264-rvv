@@ -27,7 +27,7 @@ static uint32_t SadU8 (const uint8_t* pSrc1, int32_t iStride1,
       vuint8mf2_t vB = __riscv_vle8_v_u8mf2 (pSrc2 + x, vl);
       vuint8mf2_t vHi = __riscv_vmaxu_vv_u8mf2 (vA, vB, vl);
       vuint8mf2_t vLo = __riscv_vminu_vv_u8mf2 (vA, vB, vl);
-      vAcc = __riscv_vwaddu_wv_u16m1 (vAcc, __riscv_vsub_vv_u8mf2 (vHi, vLo, vl), vl);
+      vAcc = __riscv_vwaddu_wv_u16m1_tu (vAcc, vAcc, __riscv_vsub_vv_u8mf2 (vHi, vLo, vl), vl);
       x += (int32_t) vl;
     }
     pSrc1 += iStride1;
